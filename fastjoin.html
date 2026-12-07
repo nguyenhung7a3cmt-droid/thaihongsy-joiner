@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <title>Fastjoin · ThaiHongSy</title>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lemon" viewBox="0 0 24 24">
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8c1.9 0 3.7.7 5.1 1.9L6.9 17.1C5.7 15.7 5 13.9 5 12c0-3.9 3.1-7 7-7s7 3.1 7 7c0 1.9-.7 3.7-1.9 5.1L17.1 6.9C15.7 5.7 13.9 5 12 5c-3.9 0-7 3.1-7 7s3.1 7 7 7z" fill="currentColor"></path>
+    </symbol>
+</svg>
+    <header class="top wrap"><div class="about">
+            <a class="about-name" href="https://guns.lol/thaihongsy?fbclid=IwY2xjawWCOqRleHRuA2FlbQIxMABwZG9mAWJyaWQRMW9tUFQzdVY5TTl4R1B2dktzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfIsjgfcyixWAH438D9cnVTZHe1Bn-7Mx5exwFBUU7lfmzbZTdGx1bchRgBLk_aem_ZlurJY8wiPlW8sY3sII-fQ" target="_blank" rel="noopener">ThaiHongSy</a>
+            <div class="about-meta">private server joiner · <a href="https://guns.lol/thaihongsy?fbclid=IwY2xjawWCOqRleHRuA2FlbQIxMABwZG9mAWJyaWQRMW9tUFQzdVY5TTl4R1B2dktzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfIsjgfcyixWAH438D9cnVTZHe1Bn-7Mx5exwFBUU7lfmzbZTdGx1bchRgBLk_aem_ZlurJY8wiPlW8sY3sII-fQ" target="_blank" rel="noopener">guns.lol/thaihongsy</a></div>
+        </div></header>
+    <main class="wrap">
+        <section class="fast glass">
+            <h1 id="name">Đang mở…</h1>
+            <p id="meta">Đang đọc link chia sẻ…</p>
+            <div class="cta"><a class="btn" id="go" href="#">Mở Roblox</a></div>
+            <p class="tiny" id="note"></p>
+        </section>
+    </main>
+    <script src="/common.js"></script>
+    <script>
+    (() => {
+        const P = window.PSJ, $ = (id) => document.getElementById(id);
+        const rec = P.parseShare(location.search);
+        if (!rec) {
+            $('name').textContent = 'Link không hợp lệ';
+            $('meta').textContent = 'Link fastjoin thiếu hoặc sai tham số.';
+            $('go').hidden = true;
+            return;
+        }
+        $('name').textContent = rec.name || 'Server';
+        $('meta').textContent = P.meta(rec);
+        const url = P.buildDeepLink(rec);
+        $('go').href = url;
+        $('note').textContent = 'Hỗ trợ cả PC và mobile';
+        const r = P.add(rec, rec.name);
+        if (r) P.openRoblox(url);
+    })();
+    </script>
+</body></html>

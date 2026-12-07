@@ -1,0 +1,748 @@
+/* JullyHana — Liquid Glass theme
+   background: anime art (bg.jpg) — lavender / violet / icy blue
+   engine untouched: index.html IDs + joiner.js classes preserved */
+
+:root {
+  --violet: #7B5FC0;
+  --violet-deep: #5E48A0;
+  --lilac: #D9CFF0;
+  --ice: #CFE3F0;
+  --ink: #2E2A44;
+  --glass: rgba(255, 255, 255, 0.52);
+  --glass-strong: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-highlight: rgba(255, 255, 255, 0.55);
+  --text: var(--ink);
+  --text-dim: #5A5470;
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Mali", "Baloo 2", system-ui, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background: url("/bg.jpg") center / cover no-repeat fixed #B9A8E8;
+  overflow-x: hidden;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- glass primitives ---------- */
+
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(4px) saturate(200%);
+  backdrop-filter: blur(4px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 16px 40px rgba(46, 42, 68, 0.18);
+}
+
+/* ---------- header ---------- */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0 10px;
+}
+
+
+
+/* ---------- layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  padding: 16px 0 40px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ---------- saved servers panel ---------- */
+
+.saved {
+  padding: 22px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(4px) saturate(200%);
+  backdrop-filter: blur(4px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 rgba(255,255,255,.12), 0 16px 40px rgba(46,42,68,.18);
+}
+
+.saved h2 {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(160deg, var(--violet), var(--violet-deep));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 10px rgba(94, 72, 160, 0.35);
+}
+
+.empty {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-dim);
+ 
+  padding: 12px 4px 4px;
+}
+
+.list { list-style: none; margin-top: 12px; display: grid; gap: 10px; }
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--radius-md);
+  background: var(--glass-strong);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  overflow: visible;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(46, 42, 68, 0.22);
+}
+
+.item.fresh { animation: pop .45s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.item-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px 8px 12px 16px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+}
+
+.item-name { font-weight: 600; font-size: 15px; color: var(--text); }
+
+.item-meta { font-size: 12px; color: var(--text-dim); }
+
+.dots {
+  width: 38px;
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.dots:hover { color: var(--violet-deep); background: rgba(123, 95, 192, 0.10); }
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 6px;
+  z-index: 20;
+  min-width: 150px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.60);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 18px 40px rgba(46, 42, 68, 0.30);
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover { background: rgba(123, 95, 192, 0.14); }
+.menu button.danger:hover { background: rgba(220, 80, 80, 0.14); color: #a03030; }
+
+.rename { display: flex; gap: 6px; padding: 8px 10px; }
+.rename input { flex: 1; min-width: 0; }
+
+/* ---------- join card ---------- */
+
+.join {
+  position: relative;
+  padding: 34px 36px 30px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(4px) saturate(200%);
+  backdrop-filter: blur(4px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 rgba(255,255,255,.12), 0 16px 40px rgba(46,42,68,.18);
+}
+
+.join h1 {
+  margin-top: 26px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.join h1 .ink { color: var(--ink); }
+.join h1 .hl { color: var(--violet); }
+
+.hint { margin: 8px 0 20px; font-size: 14.5px; color: var(--text-dim); }
+.hint strong { color: var(--violet); font-weight: 700; }
+
+.field { color: var(--ink);
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.field::placeholder { color: #8A84A0; }
+
+.field:focus {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 0 0 4px rgba(123, 95, 192, 0.25);
+}
+
+.cta {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: "Baloo 2", sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.btn:active { transform: scale(.97); }
+
+/* nút chính — khối màu duy nhất của màn */
+#join {
+  color: #fff;
+  background: linear-gradient(135deg, #A17BE0, #C077E0 50%, #F07BC0);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 10px 26px rgba(177, 123, 214, 0.45);
+}
+
+#join:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 14px 32px rgba(74,58,133,.55); }
+#join:disabled { opacity: .6; cursor: wait; }
+
+#pasteButton {
+  color: var(--text);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+}
+
+#pasteButton:hover { background: var(--glass-strong); }
+
+.status {
+  min-height: 22px;
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+.status[data-kind="ok"] { color: #2E7D4F; }
+.status[data-kind="error"] { color: #B23A3A; }
+
+.tiny { margin-top: 10px; font-size: 12px; color: #6A6484; }
+
+.mini {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--violet);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+/* ---------- toast ---------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%) translateY(20px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 46px rgba(46, 42, 68, 0.32);
+  color: var(--ink);
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 50;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.toast button {
+  border: 0;
+  background: none;
+  color: var(--violet-deep);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+/* ---------- fastjoin page ---------- */
+
+.fast {
+  max-width: 520px;
+  margin: 12vh auto 0;
+  padding: 40px 36px 34px;
+  text-align: center;
+}
+
+.fast h1 {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  text-shadow: 0 2px 14px rgba(46, 42, 68, 0.35);
+}
+
+.fast #meta { margin: 10px 0 24px; color: var(--text-dim); font-size: 14.5px; }
+
+.fast .btn { width: 100%; justify-content: center; }
+.fast #go { color: #fff; background: linear-gradient(160deg, #8E7CC3, var(--violet-deep) 65%, #4A3A85); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 26px rgba(74,58,133,.45); }
+
+.fast #note { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.5); }
+
+.doodle { display: none; }
+
+/* ============ ANIMATIONS ============ */
+
+/* 1. vao trang — card duot len tung lop */
+.saved, .join {
+  animation: rise .7s cubic-bezier(.16,1,.3,1) backwards;
+}
+.join { animation-delay: .12s; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. no diu — ca ben nhap nhay tho theo nhip thở */
+@keyframes breathe {
+  0%,100% { box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 -1px 0 rgba(255,255,255,.12), 0 16px 40px rgba(46,42,68,.18); }
+  50%     { box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(255,255,255,.18), 0 22px 50px rgba(46,42,68,.24); }
+}
+.saved, .join { animation: rise .7s cubic-bezier(.16,1,.3,1) backwards, breathe 7s ease-in-out 1s infinite; }
+
+/* 3. hover — nhac card + tia sang chay qua mat kinh */
+.saved:hover, .join:hover { transform: translateY(-4px); }
+.saved, .join { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+
+.saved { position: relative; overflow: hidden; }
+
+.join::after, .saved::after {
+  clip-path: inset(0 round var(--radius-lg));
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 50%;
+  height: 220%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,.14) 45%, rgba(255,255,255,.28) 50%, rgba(255,255,255,.14) 55%, transparent);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.join:hover::after, .saved:hover::after {
+  animation: sheen 1.1s cubic-bezier(.3,.6,.3,1);
+}
+@keyframes sheen {
+  from { left: -80%; }
+  to   { left: 130%; }
+}
+
+/* 4. item moi bay vao lech pha */
+.item.fresh { animation: pop .45s cubic-bezier(.2,.9,.3,1.2), rise .5s cubic-bezier(.16,1,.3,1); }
+
+/* 5. input — vanh sang chay quanh khi focus */
+.field:focus {
+  animation: ring .9s ease;
+}
+@keyframes ring {
+  0%   { box-shadow: 0 0 0 0 rgba(142, 124, 195, .55); }
+  70%  { box-shadow: 0 0 0 10px rgba(142, 124, 195, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(142, 124, 195, 0); }
+}
+
+/* 6. nut — shine doc khi hover + day nhe */
+.btn { position: relative; overflow: hidden; }
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-18deg);
+  transition: left .45s ease;
+  pointer-events: none;
+}
+.btn:hover::before { left: 120%; }
+.btn:hover { transform: translateY(-2px); }
+.btn { transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, filter .25s ease; }
+
+/* 7. nen — hiu hiu zoom rat nhe, lam kinh co caim gi do song */
+body { animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { background-position: 50% 48%; }
+  to   { background-position: 51% 52%; }
+}
+
+/* 8. danh sach — item cu cuon tu tu */
+.list .item { animation: rise .5s cubic-bezier(.16,1,.3,1) backwards; }
+.list .item:nth-child(1) { animation-delay: .05s; }
+.list .item:nth-child(2) { animation-delay: .10s; }
+.list .item:nth-child(3) { animation-delay: .15s; }
+.list .item:nth-child(4) { animation-delay: .20s; }
+.list .item:nth-child(5) { animation-delay: .25s; }
+
+
+/* 10. menu — xuat hien bang popup mun */
+.menu { animation: menuPop .18s cubic-bezier(.2,.9,.3,1.15); transform-origin: top right; }
+@keyframes menuPop {
+  from { opacity: 0; transform: scale(.9) translateY(-4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* tang toc cho may yeu */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+/* ============ INTRO — man den mo dan ============ */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0d0b14;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 1.4s ease;
+}
+
+#intro.done { opacity: 0; }
+
+/* ---------- about me header ---------- */
+
+.about {
+  padding: 16px 22px 12px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 10px 30px rgba(46, 42, 68, 0.14);
+  width: max-content;
+  max-width: 100%;
+  animation: drop .55s cubic-bezier(.16,1,.3,1) backwards;
+}
+
+.about-name { display: block; }
+
+.about-name {
+  font-family: "Baloo 2", sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+
+.about-name:hover { opacity: .78; }
+
+.about-meta {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #2E2A44;
+  padding: 8px 14px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 22px rgba(46, 42, 68, 0.16);
+  width: max-content;
+}
+
+.about-meta a {
+  color: var(--violet-deep);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(94, 72, 160, 0.35);
+  transition: border-color .2s ease;
+}
+
+.about-meta a:hover { border-color: rgba(217, 207, 240, 0.9); }
+
+/* ---------- badge ten tren join card ---------- */
+
+.tag {
+  position: absolute;
+  top: 20px;
+  left: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #A17BE0, #C77BD0);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px rgba(155, 133, 208, .45);
+}
+
+.tag .ic { width: 14px; height: 14px; }
+
+.btn .ic { width: 19px; height: 19px; }
+.btn .arr { font-size: 15px; margin-left: 2px; }
+
+/* ---------- sticker de len mep card ---------- */
+
+.sticker {
+  position: absolute;
+  right: -34px;
+  bottom: -24px;
+  width: 250px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 14px 28px rgba(46, 42, 68, 0.35));
+  animation: stickerIn .8s cubic-bezier(.16,1,.3,1.2) .5s backwards;
+  z-index: 5;
+}
+
+@keyframes stickerIn {
+  from { opacity: 0; transform: translateY(26px) rotate(-4deg) scale(.8); }
+  to   { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+.sticker:hover { animation: wiggle 1.8s ease-in-out infinite; }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-2.5deg) translateY(-3px); }
+  65% { transform: rotate(2deg) translateY(-1px); }
+}
+
+@media (max-width: 860px) {
+  .sticker { width: 180px; right: -18px; bottom: -16px; }
+}
+
+
+/* ---------- chibi treo canh badge, tro len tu canh card ---------- */
+
+.tag-mate {
+  position: absolute;
+  top: -86px;
+  left: 118px;
+  width: 165px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 8px 18px rgba(46, 42, 68, 0.35));
+  z-index: 6;
+  animation: tagmateIn .9s cubic-bezier(.16,1,.3,1.25) .35s backwards;
+}
+
+@keyframes tagmateIn {
+  from { opacity: 0; transform: translateY(34px) scale(.7); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tag-mate:hover { animation: wiggle 2.2s ease-in-out infinite; }
+
+/* ---------- about card — bấm sang guns.lol ---------- */
+
+.about-card {
+  position: relative;
+  display: block;
+  width: calc(100% - 70px);
+  margin-left: 70px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 16px 40px rgba(46, 42, 68, 0.25);
+  margin-bottom: 16px;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+  animation: rise .7s cubic-bezier(.16,1,.3,1) .15s backwards;
+}
+
+.about-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotate(18deg);   /* nghiêng cho ngón tay chĩ thẳng lên dòng header */
+}
+
+.about-card-cap {
+  position: absolute;
+  right: 12px;
+  top: 14px;
+  left: auto;
+  bottom: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(30, 25, 55, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.about-card:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(46, 42, 68, 0.35); }
+.about-card:hover .arr { transform: translate(2px, -2px); }
+.about-card .arr { display: inline-block; transition: transform .25s ease; }
+
+/* cot trai gom about-card + saved */
+.leftcol { display: grid; gap: 16px; align-content: start; }
+
+/* ---------- free mode ---------- */
+
+.freetools {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  z-index: 99;
+}
+
+.ft-btn {
+  padding: 9px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2e2a44;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(46, 42, 68, 0.25);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.ft-btn:hover { transform: translateY(-2px); }
+.ft-btn.on { background: linear-gradient(135deg, #A17BE0, #C077E0 50%, #F07BC0); color: #fff; }
+.ft-reset { padding: 9px 12px; }
+
+body.free [data-move] {
+  cursor: grab !important;
+  outline: 2px dashed rgba(122, 92, 255, 0.75);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+  touch-action: none;
+}
+
+body.free [data-move]:active { cursor: grabbing !important; }
+
+body.free [data-move]::after {
+  content: "✥";
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #7A5CFF;
+  color: #fff;
+  font-size: 12px;
+  box-shadow: 0 4px 12px rgba(122, 92, 255, 0.5);
+  pointer-events: none;
+  animation: tagmateIn .4s ease backwards;
+}
+
+/* an nut free mode khi ra public */
+.freetools { display: none; }
